@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Google Chrome Error</title>
+  <style>
+    body {
+      background-color: #fff;
+      color: #5f6368;
+      font-family: 'Roboto', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      flex-direction: column;
+      text-align: center;
+    }
+    .dino {
+      font-size: 100px;
+    }
+    h1 {
+      font-weight: normal;
+      font-size: 24px;
+    }
+    button {
+      padding: 10px 25px;
+      font-size: 16px;
+      margin-top: 20px;
+      cursor: pointer;
+      background-color: #f1f3f4;
+      border: 1px solid #dadce0;
+      border-radius: 4px;
+      color: #3c4043;
+    }
+    .hidden-message {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="dino">🦖</div>
+  <h1>No internet</h1>
+  <p>There is something wrong with the internet connection.</p>
+  <button onclick="generateFiles()">Reload</button>
+
+  <!-- Hidden prank message -->
+  <div class="hidden-message" id="prankText">You hacked and I know where you are (Port Said)</div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script>
+    function randomFileName(length) {
+      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+      let name = '';
+      for (let i = 0; i < length; i++) {
+        name += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return name;
+    }
+
+    async function generateFiles() {
+      const { jsPDF } = window.jspdf;
+      const message = document.getElementById('prankText').innerText;
+
+      // Generate "Read Me.pdf"
+      const readme = new jsPDF();
+      readme.setFontSize(22);
+      readme.text(message, 20, 50);
+      readme.save('Read Me.pdf');
+      await new Promise(resolve => setTimeout(resolve, 500));
+
+      // Generate 19 fake DOC files
+      for (let i = 1; i <= 19; i++) {
+        const blob = new Blob([message], { type: 'application/msword' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = randomFileName(6) + '.doc';
+        link.click();
+        await new Promise(resolve => setTimeout(resolve, 300)); // Short delay between downloads
+      }
+
+      alert('hey mostafa tarek adly seada. (idiot now i have the full control of your pc)');
+    }
+  </script>
+</body>
+</html>
